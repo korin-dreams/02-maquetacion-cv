@@ -1,0 +1,609 @@
+/* variables de entorno globales */
+:root {
+  --bg-black: #000000;
+  --bg-header-left: #b47c15;
+  --bg-header-right: #f9efc2;
+  --box-beige: #f9efc2;
+  --box-border: #b47c15;
+  --text-dark-brown: #795712;
+  --text-yellow: #ecae1d;
+  --font-family: 'Anton', 'Impact', sans-serif;
+}
+
+/* estilos base estructurales y reseteo */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-black);
+  font-family: var(--font-family);
+  color: var(--text-yellow);
+  overflow-x: hidden;
+  /* animación para transición entre vistas */
+  animation: fadePageIn 0.8s ease-out forwards;
+}
+
+/* fotogramas clave de transición base */
+@keyframes fadePageIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* --------------- contenedor de cabecera --------------- */
+/* es la cinta superior que ahora es un lienzo libre para colocar imágenes a tu gusto */
+.top-header {
+  display: flex;
+  height: 275px;
+  background-color: var(--bg-header-left);
+  overflow: visible;
+}
+
+.header-left {
+  flex: 1.2;
+  background-color: var(--bg-header-left);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 50px;
+}
+
+.header-left img {
+  max-width: 550px;
+  height: auto;
+}
+
+.header-right {
+  flex: 1;
+  background-color: var(--bg-header-left);
+  /* evita cortes en desbordamientos de imagen */
+  overflow: visible;
+}
+
+/* sección principal hero y panel de control */
+.section-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px 80px 20px;
+}
+
+/* contenedor principal descriptivo con bordes temáticos */
+.intro-box {
+  background-color: var(--box-beige);
+  border: 4px solid var(--box-border);
+  padding: 30px 40px;
+  text-align: center;
+  color: var(--text-dark-brown);
+  max-width: 800px;
+  margin-bottom: 50px;
+}
+
+/* formato para encabezado principal */
+.intro-box h1 {
+  margin: 0 0 15px 0;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+/* parámetros de tipografía para párrafos base */
+.intro-box p {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+/* contenedor flex para elementos de navegación */
+.nav-box {
+  background-color: var(--box-beige);
+  border: 4px solid var(--box-border);
+  padding: 15px 80px;
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+}
+
+/* estilos base para interactivos de navegación */
+.btn-menu {
+  text-decoration: none;
+  /* eliminación de elementos decorativos nativos */
+  font-size: 1.2rem;
+  color: var(--text-dark-brown);
+  letter-spacing: 1px;
+  padding: 5px 15px;
+  border-radius: 5px;
+  /* suavizamiento estético de bordes */
+  transition: all 0.3s ease;
+  /* transición genérica para pseudo-clases */
+}
+
+/* estilos dinámicos al evento hover */
+.btn-menu:hover {
+  background-color: var(--text-dark-brown);
+  color: var(--box-beige);
+  transform: scale(1.1);
+  /* escalado sutil interactivo */
+}
+
+/* --------------- sistema de menú desplegable --------------- */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* anclaje flotante de subelementos */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: calc(100% + 15px);
+  /* cálculo base de separación vertical */
+  left: 0;
+  /* origen direccional anclado */
+  width: 100%;
+  /* sincronización estricta de dominios */
+  box-sizing: border-box;
+  /* contención total de componentes */
+  background-color: var(--box-beige);
+  border: 4px solid var(--box-border);
+  border-top: none;
+  /* continuidad gráfica de bordes padre-hijo */
+  border-radius: 0 0 5px 5px;
+  /* radio de borde asimétrico para coherencia */
+  padding: 10px 5px;
+  /* ajuste fino direccional de contención */
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  margin-top: 0;
+  /* cierre de márgenes contiguos */
+  z-index: 100;
+  /* escalonamiento forzoso estricto */
+}
+
+/* validación de visibilidad de componentes condicional */
+.dropdown-content.show {
+  display: flex;
+}
+
+/* ajuste fluido de hijos internos */
+.dropdown-content .btn-menu {
+  display: block;
+  text-align: center;
+  width: 100%;
+  font-size: 1.1rem;
+  /* calibración tipográfica contenida */
+  padding: 10px 5px;
+  box-sizing: border-box;
+}
+
+/* formato unificado para subtítulos primarios */
+.underline-title {
+  font-size: 2.2rem;
+  margin-top: 0;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  display: inline-block;
+  border-bottom: 4px solid var(--text-yellow);
+  /* propiedades maestras de delineado unificado */
+  padding-bottom: 5px;
+}
+
+.custom-ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+/* contención del vector máximo de caracteres */
+.custom-ul li {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  margin-bottom: 25px;
+  position: relative;
+  padding-left: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* creación paramétrica de viñetas gráficas */
+.custom-ul li::before {
+  content: "\2022";
+  /* configuración volumétrica */
+  position: absolute;
+  left: 0;
+  color: var(--text-yellow);
+  font-size: 1.5rem;
+  line-height: 1.1rem;
+  top: -1px;
+}
+
+/* contenedor estructural placeholder universal */
+.placeholder-box.box-horizontal {
+  width: 100%;
+  max-width: 700px;
+  height: 380px;
+  background-color: var(--box-beige);
+}
+
+/* márgenes vitales para elementos decorativos divisores */
+.sun-divider {
+  margin: 10px 0;
+}
+
+/* ajuste de distorsiones aspect ratio en el icono divisor */
+.sun-divider img {
+  width: 200px;
+  height: auto;
+}
+
+.sun-divider.top-sun {
+  margin-top: 10px;
+}
+
+
+/* centralidad estricta para bloques encapsulados */
+.section-about {
+  padding: 10px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* texto en escala menor para meta-datos */
+.about-text {
+  max-width: 750px;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  margin: 0 auto 20px auto;
+  letter-spacing: 0.5px;
+}
+
+/* controlador envolvente para listas en grid */
+.skills-section {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* configuración flexbox modo columna */
+.skills-cols {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  gap: 60px;
+}
+
+.skills-cols .custom-ul {
+  flex: 1;
+}
+
+
+/* interlineado base genérico espacial */
+.section-education {
+  padding: 10px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* estructura relacional principal e items dinámicos */
+.edu-cols {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 20px;
+  gap: 60px;
+}
+
+/* unificación de tamaño porcentual unitario */
+.col {
+  flex: 1;
+}
+
+
+/* alineamiento unificado estándar de objetos */
+.section-experience {
+  padding: 10px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* controlador central para secciones de narrativa y cronograma */
+.exp-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  /* margen dinámico para espaciado contextual entre iteraciones */
+}
+
+/* encapsulamiento base para contenedores iterativos genéricos */
+.exp-item {
+  width: 100%;
+}
+
+/* sistema de justificación asimétrica contextual */
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* estilo cabecero descriptivo formal de registros internos */
+.exp-header h3 {
+  font-size: 1.3rem;
+  margin: 0;
+  position: relative;
+  padding-left: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* replicador paramétrico de viñeta para títulos internos en flex */
+.exp-header h3::before {
+  content: "\2022";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  font-size: 1.5rem;
+  color: var(--text-yellow);
+  line-height: 1.1rem;
+}
+
+/* control imperativo de saltos forzados (nowrap) temporal */
+.exp-date {
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+/* especificaciones tipográficas base para meta-exposición textual  */
+.exp-item p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  padding-left: 20px;
+  letter-spacing: 0.5px;
+}
+
+
+/* --------------- contenedores condicionales en lista --------------- */
+/* configuración universal base top-down */
+.section-illustration {
+  padding: 10px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* bloque estático para reservación the aspect ratio universal placeholder en grid */
+.placeholder-box.box-vertical {
+  width: 350px;
+  height: 550px;
+  background-color: var(--box-beige);
+  margin-bottom: 40px;
+}
+
+/* ============================================================== */
+/* =============== CONTACTO =============== */
+/* ============================================================== */
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* alineamiento perimetral para el contenedor principal dividual */
+  max-width: 900px;
+  width: 100%;
+  margin: 40px auto;
+  gap: 40px;
+}
+
+.contact-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.contact-form h3 {
+  font-family: var(--font-family);
+  font-size: 1.3rem;
+  color: var(--text-yellow);
+  margin-bottom: 20px;
+  font-weight: normal;
+}
+
+.contact-form label {
+  color: var(--text-yellow);
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  font-family: var(--font-family);
+}
+
+.contact-form input,
+.contact-form textarea {
+  background-color: #111;
+  /* paleta estricta monocromática suave secundaria */
+  border: 1px solid rgba(214, 153, 45, 0.4);
+  /* control tonal de trazos sutil */
+  border-radius: 5px;
+  padding: 12px 15px;
+  /* amortiguadores axiales asimétricos de contención de campos */
+  color: #fff;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  transition: all 0.3s;
+  resize: none;
+  /* prohibición de reformateo manual del usuario sobre campo nativo */
+}
+
+/* pseudoclase condicional imperativa por evento */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--text-yellow);
+  box-shadow: 0 0 8px rgba(214, 153, 45, 0.5);
+  /* realce lumínico para el indicador interactivo en el modelo físico */
+}
+
+.contact-form button.btn-enviar {
+  background-color: #bc7e16;
+  /* color referencial estático predominante primario alternativo */
+  color: #111;
+  /* índice de alto de inversión de legibilidad cromática en hiper-fondos */
+  border: none;
+  font-family: var(--font-family);
+  padding: 15px 20px;
+  /* margen espaciador en vector x/y */
+  border-radius: 30px;
+  /* radio de curvatura total máxima general de vértices predefinidos */
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 5px;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.contact-form button.btn-enviar:hover {
+  background-color: var(--text-yellow);
+  transform: scale(1.02);
+  /* redimensionador métrico por umbral sobre ratón dinámico estricto asimétrico condicionado */
+  box-shadow: 0 5px 15px rgba(214, 153, 45, 0.4);
+}
+
+.contact-form small {
+  color: rgba(214, 153, 45, 0.6);
+  font-size: 0.65rem;
+  text-align: center;
+}
+
+/* carácter central métrico divisorio */
+.contact-divider {
+  font-family: var(--font-family);
+  color: var(--text-yellow);
+  font-size: 1.8rem;
+}
+
+.contact-info {
+  flex: 1.2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-info p {
+  font-family: var(--font-family);
+  color: var(--text-yellow);
+  font-size: 1.4rem;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.contact-info a {
+  color: var(--text-yellow);
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* ============================================================== */
+/* =============== ADAPTACIÓN A DISPOSITIVOS MÓVILES =============== */
+/* ============================================================== */
+@media (max-width: 768px) {
+
+  /* reorganización imperativa descendente estructural estricta */
+  .top-header {
+    flex-direction: column;
+    height: auto;
+    overflow: hidden;
+    /* mitigamiento de desbordamiento horizontal-vertical estricto */
+  }
+
+  /* normalizado posicional referenciado al centroide */
+  .header-left {
+    padding: 30px 10px;
+    justify-content: center;
+    flex: none;
+    /* desactivación del modelo nativo */
+  }
+
+  .header-left img {
+    max-width: 80%;
+  }
+
+  /* reservación total viewport primario */
+  .header-right {
+    height: 300px;
+    width: 100%;
+    flex: none;
+  }
+
+  /* control total para omitir la caja de herencia dom en bloque principal flex-basis */
+  .header-right img {
+    height: 90% !important;
+    width: auto !important;
+    object-fit: contain;
+  }
+
+  /* normalización móvil estructural */
+  .nav-box {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 40px;
+  }
+
+
+  /* linealización del grid bidimensional unívoca inferior métrico de control responsivo */
+  .skills-cols,
+  .edu-cols {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  /* retracción de valores dinámicos temporales tipográficos */
+  .intro-box h1,
+  .underline-title {
+    font-size: 1.8rem;
+  }
+
+  .intro-box p,
+  .about-text,
+  .custom-ul li,
+  .exp-item p {
+    font-size: 1rem;
+  }
+
+  /* unificación de vector padding negativo al contorno principal inferior métrico */
+  .section-hero,
+  .section-about,
+  .section-education,
+  .section-experience,
+  .section-illustration {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .contact-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+}

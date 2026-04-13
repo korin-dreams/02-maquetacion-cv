@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - CV Korin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+
+    <section class="section-hero">
+        <div class="sun-divider" style="margin-bottom: -10px;">
+            <img src="imagenes/sol.png" alt="sol que separa">
+        </div>
+        <h2 class="underline-title">CONTÁCTAME</h2>
+
+        <div class="contact-container">
+            <!-- Columna Izquierda: Formulario -->
+            <form class="contact-form" action="https://formsubmit.co/korin.dreams.of.hope@gmail.com" method="POST">
+                <h3>Formulario de contacto</h3>
+                <label>Nombre</label>
+                <input type="text" name="Nombre" required>
+
+                <label>Correo</label>
+                <input type="email" name="Correo" required>
+
+                <label>Deja tu mensaje</label>
+                <textarea rows="4" name="Mensaje" required></textarea>
+
+                <!-- Configuraciones ocultas de FormSubmit para mejor visualizacion del correo -->
+                <input type="hidden" name="_subject" value="¡Nuevo correo desde el Portafolio web!">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+
+                <button type="submit" class="btn-enviar">Enviar</button>
+            </form>
+
+            <!-- Divisor central -->
+            <div class="contact-divider">ó</div>
+
+            <!-- Columna Derecha: Información directa -->
+            <div class="contact-info">
+                <p>Correo: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=korin.dreams.of.hope@gmail.com" target="_blank">korin.dreams.of.hope@gmail.com</a></p>
+                <p>Instagram: <a href="https://www.instagram.com/korin_dreams.oh?igsh=cWc1cDg4cTR4NWRi&utm_source=qr"
+                        target="_blank">korin_dreams.oh</a></p>
+                <p>TikTok: <a href="https://www.tiktok.com/@korin_dreams.oh?_r=1&_t=ZS-95USmIYAhzI"
+                        target="_blank">korin_dreams.oh</a></p>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: center; margin-top: 40px; margin-bottom: 50px;">
+            <div class="nav-box" style="padding: 10px 50px;">
+                <a href="index.html" class="btn-menu" style="font-size: 1.2rem; text-transform: uppercase;">Volver</a>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

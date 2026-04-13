@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- metadatos de renderizado web local -->
+    <title>cv korin</title>
+    <!-- enlace con arquitectura de diseño iterativo externa -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- inicialización tipográfica font-face para dom -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- header perimetral estructural base 1 flex -->
+    <header class="top-header">
+        <!-- container izquierdo flex -->
+        <div class="header-left">
+            <a href="index.html">
+                <img src="imagenes/logo k.png" alt="logo de sorin">
+            </a>
+        </div>
+        <!-- contenedor dinámico hero unit en x -->
+        <div class="header-right" style="display: flex; justify-content: center; align-items: flex-end;">
+            <img src="imagenes/korin homepage.png" alt="korin homepage" style="height: 190%; width: auto;">
+        </div>
+    </header>
+
+    <!-- sección principal asincrónica condicional estricta de dom -->
+    <section class="section-hero">
+        <!-- wrap interno en y para meta-texto general normal del div contenedor superior principal -->
+        <div class="intro-box">
+            <h1>Sara Victoria Rojas González</h1>
+            <p>Soy una ilustradora mexicana de 20 años, actualmente estudiando ingeniería en diseño multimedia, en la
+                unacar, con 5 años de experiencia en ilustración y diseño de personajes.</p>
+        </div>
+        <!-- iterador condicional estático principal relacional hiper-vinculación perimetral general del sitio hiper general interactivo de botones principal del componente condicional inferior de interfaz iterativa con bordes redondos generales en contenedor general superior -->
+        <div class="nav-box">
+            <!-- grupo de anclas vinculantes funcionales nav -->
+            <a href="cv.html" class="btn-menu">CV</a>
+            
+            <div class="dropdown">
+                <a href="javascript:void(0)" class="btn-menu" onclick="togglePortafolio(event)">PORTAFOLIOS</a>
+                <div class="dropdown-content" id="portafolio-list">
+                    <a href="personajes.html" class="btn-menu">Creación de personajes</a>
+                    <a href="diseno.html" class="btn-menu">Diseño gráfico</a>
+                    <a href="fotografia.html" class="btn-menu">Fotografía</a>
+                    <a href="ilustracion.html" class="btn-menu">Ilustración</a>
+                    <a href="modelado.html" class="btn-menu">Modelado 3D</a>
+                </div>
+            </div>
+            
+            <a href="contacto.html" class="btn-menu">CONTACTO</a>
+        </div>
+    </section>
+
+    <script>
+        function togglePortafolio(e) {
+            e.preventDefault();
+            document.getElementById('portafolio-list').classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
